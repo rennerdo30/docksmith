@@ -12,7 +12,7 @@ swift build
 swift run DocksmithApp
 ```
 
-The Swift package also provides the `docksmith` read-only CLI. Run `swift run docksmith help` to see its commands. To build a local app bundle, run `swift build -c release && scripts/bundle-app.sh release 0.1.0 1 dist`; the bundle is written to `dist/Docksmith.app`. For a packaged release, use the release notes to verify the ZIP archive and install the app in Applications. Current release artifacts are unsigned and unnotarized.
+The Swift package also provides the `docksmith` read-only CLI. Run `swift run docksmith help` to see its commands. To build a local app bundle and macOS installers (`.app`, `.zip`, `.dmg`, `.pkg`), run `swift build -c release && python3 scripts/package-macos.py --binary .build/release/DocksmithApp --version 0.1.0`; outputs are written to `artifacts/macos/`. For a packaged release, download the `.dmg`, `.pkg`, or portable `.zip` matching your Mac, compare it against `SHA256SUMS`, and install `Docksmith.app` into Applications. Release artifacts are Developer ID signed and notarized when signing secrets are configured, or ad-hoc signed otherwise.
 
 If the app cannot find `cfgutil`, choose its executable in the setup screen or Connection view. The CLI accepts a path argument:
 
