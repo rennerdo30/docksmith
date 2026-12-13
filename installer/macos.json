@@ -1,0 +1,34 @@
+{
+  "app_name": "Docksmith",
+  "display_name": "Docksmith",
+  "binary_name": "DocksmithApp",
+  "archive_prefix": "docksmith",
+  "bundle_id": "dev.renner.Docksmith",
+  "category": "public.app-category.utilities",
+  "min_macos": "14.0",
+  "version": "0.1.0",
+  "checksum_file": "SHA256SUMS",
+  "formats": ["app", "zip", "dmg", "pkg"],
+  "swift_product": "DocksmithApp",
+  "info_plist": {
+    "NSHighResolutionCapable": true,
+    "NSLocalNetworkUsageDescription": "Docksmith uses the local network to connect to the paired Apple devices you select over Wi-Fi."
+  },
+  "icon": {
+    "name": "Docksmith",
+    "master_generator": ["swift", "scripts/generate-app-icon.swift", "{output}"]
+  },
+  "licenses": {
+    "files": ["LICENSE"]
+  },
+  "dmg": {
+    "volume_name": "Docksmith {version}",
+    "include_license": true
+  },
+  "pkg": {
+    "identifier": "dev.renner.Docksmith.pkg",
+    "install_location": "/Applications",
+    "allow_current_user_home": true,
+    "allow_local_system": true
+  }
+}
